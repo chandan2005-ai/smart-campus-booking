@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+
+# Private permission-letter uploads must not be committed
+backend/private_uploads/*
+!backend/private_uploads/.gitkeep

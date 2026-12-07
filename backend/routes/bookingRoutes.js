@@ -1,0 +1,11 @@
+const express = require('express');
+const { getBookings, createBooking, cancelBooking, downloadOwnPermissionDocument } = require('../controllers/bookingController');
+const { requireAuth, requireRole, protectMutation } = require('../middleware/auth');
+const { permissionLetterUpload } = require('../middleware/permissionUpload');
+const router = express.Router();
+router.use(requireAuth, protectMutation);
+router.get('/', getBookings);
+router.get('/:id/permission-document', downloadOwnPermissionDocument);
+router.post('/', requireRole('Student', 'Faculty'), permissionLetterUpload, createBooking);
+router.patch('/:id/cancel', cancelBooking);
+module.exports = router;
